@@ -4,6 +4,8 @@ from mochila import Mochila
 
 def algoritmo_genetico(mochila: Mochila, tam_populacao: int, n_geracoes: int, taxa_mutacao: float, taxa_crossover: float):
     
+    historico = []
+
     # inicialização da populacao, baseada na modelagem de vetores binários
     populacao = []
     for _ in range(tam_populacao):
@@ -54,9 +56,12 @@ def algoritmo_genetico(mochila: Mochila, tam_populacao: int, n_geracoes: int, ta
                 melhor_aptidao_global = aptidao_atual
                 melhor_solucao_global = ind.copy()
 
+        if melhor_solucao_global is not None:
+            historico.append(melhor_solucao_global.copy())
+
     if melhor_solucao_global is None:
         return None
 
-    return (melhor_solucao_global, 
+    return ((melhor_solucao_global, 
             mochila.calc_valor(melhor_solucao_global), 
-            mochila.calc_peso(melhor_solucao_global))
+            mochila.calc_peso(melhor_solucao_global)), historico)

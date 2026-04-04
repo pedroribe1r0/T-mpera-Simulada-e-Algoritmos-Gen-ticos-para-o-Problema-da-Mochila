@@ -6,7 +6,7 @@ class Item:
 class Mochila:
     def __init__(self, itens: list[Item], capacidade: int, s_inicial: list[int]):
         self.itens = itens
-        self.capacicade = capacidade
+        self.capacidade = capacidade
         self.n = len(itens)
         self.alpha = max(item.valor / item.peso for item in itens)
         self.s_inicial = s_inicial
@@ -20,13 +20,13 @@ class Mochila:
         return sum(solucao[i] * self.itens[i].valor for i in range(self.n))
     
     def calc_penalidade(self, peso: int):
-        return self.alpha * (peso - self.capacicade)
+        return self.alpha * (peso - self.capacidade)
 
     def verificar_solucao(self, solucao: list[int]):
         if not(solucao): return None
 
         peso = self.calc_peso(solucao)
-        return peso <= self.capacicade
+        return peso <= self.capacidade
     
     #funcao de aptidao(fitness)
     def aval_aptidao(self, solucao: list[int]):

@@ -6,6 +6,7 @@ def tempera_simulada(mochila: Mochila, t_inicial: float, t_minima: float, max_av
     if t_inicial <= 0 or t_minima <= 0:
         return None
     
+    historico = []
     n_avaliacoes = 0
     temperatura = t_inicial
 
@@ -33,6 +34,7 @@ def tempera_simulada(mochila: Mochila, t_inicial: float, t_minima: float, max_av
 
         #se for melhor, aceita instantaneamente
         if delta >= 0:
+            historico.append(aux_sol.copy())
             solucao_atual = aux_sol
             if valor_novo > mochila.aval_aptidao(melhor_solucao) and mochila.verificar_solucao(aux_sol):
                 melhor_solucao = aux_sol
@@ -41,11 +43,10 @@ def tempera_simulada(mochila: Mochila, t_inicial: float, t_minima: float, max_av
         else:
             p = np.exp(delta / temperatura)
             if rnd.random() < p:
+                historico.append(aux_sol.copy())
                 solucao_atual = aux_sol
         
         temperatura *= coef_resfriamento
 
     #retorna a melhor solucao encontrada e sua otimidade
-    return (melhor_solucao, mochila.calc_valor(melhor_solucao), mochila.calc_peso(melhor_solucao))
-            
-
+    return (melhor_solucao, mochila.calc_valor(melhor_solucao), mochila.calc_peso(melhor_solucao)), historico
